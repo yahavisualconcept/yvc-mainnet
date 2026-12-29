@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YVC</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+<h1>YVC Mainnet</h1>
+<p id="status">Connexion...</p>
+<script>
+Pi.init({ version: "2.0", sandbox: false });
+Pi.authenticate(['username'], function(){})
+.then(function(auth){
+document.getElementById('status').innerText = "Bienvenue " + auth.user.username;
+})
+.catch(function(e){
+document.getElementById('status').innerText = "Erreur: " + e;
+});
+</script>
+</body>
+</html>
